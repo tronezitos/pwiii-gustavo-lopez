@@ -1,90 +1,104 @@
-* {
-  box-sizing: border-box;
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", sans-serif;
+  color: #192b29;
+  background: #f4f6f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  font-family: sans-serif;
-  margin: 20px;
-  padding: 0;
-}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button { font: inherit; }
 
-h1 {
-  margin-top: 0;
-  font-size: 22px;
+.page {
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+  padding: 64px 0 28px;
 }
-
-h2 {
-  margin-top: 0;
-  font-size: 20px;
-}
-
-h3 {
-  margin-top: 0;
-  font-size: 18px;
-}
-
-h4 {
-  margin-top: 0;
-  font-size: 16px;
-}
-
-h5 {
-  margin-top: 0;
-  font-size: 14px;
-}
-
-h6 {
-  margin-top: 0;
+.page-header { margin-bottom: 38px; }
+.eyebrow {
+  margin: 0 0 12px;
+  color: #287767;
   font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
 }
-
-code {
-  font-size: 1.2em;
-}
-
-ul {
-  padding-inline-start: 20px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: sans-serif;
-  margin: 20px;
-  padding: 0;
-}
-
-.square {
-  background: #fff;
-  border: 1px solid #999;
-  float: left;
-  font-size: 24px;
-  font-weight: bold;
-  line-height: 34px;
-  height: 34px;
-  margin-right: -1px;
-  margin-top: -1px;
-  padding: 0;
-  text-align: center;
-  width: 34px;
-}
-
-.board-row:after {
-  clear: both;
-  content: '';
-  display: table;
-}
-
-.status {
-  margin-bottom: 10px;
-}
+h1, h2 { font-family: "Space Grotesk", sans-serif; }
+h1 { margin: 0; font-size: clamp(38px, 7vw, 58px); letter-spacing: -.055em; line-height: 1; }
+.subtitle { margin: 14px 0 0; color: #64716c; font-size: 16px; }
 .game {
   display: flex;
-  flex-direction: row;
+  align-items: flex-start;
+  gap: 54px;
+  padding: 30px;
+  border: 1px solid #e1e7df;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgb(30 55 48 / 7%);
 }
+.board-wrap { width: min(100%, 360px); }
+.status {
+  min-height: 30px;
+  margin-bottom: 16px;
+  color: #287767;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  border: 2px solid #dfe8e2;
+  border-radius: 15px;
+  background: #f8faf7;
+}
+.square {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 0;
+  border-right: 2px solid #dfe8e2;
+  border-bottom: 2px solid #dfe8e2;
+  background: transparent;
+  color: #287767;
+  cursor: pointer;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(48px, 10vw, 76px);
+  font-weight: 700;
+  transition: background .16s ease, color .16s ease;
+}
+.square:nth-child(3n) { border-right: 0; }
+.square:nth-child(n + 7) { border-bottom: 0; }
+.square:hover:empty { background: #edf5ef; }
+.square:focus-visible, .history-button:focus-visible { outline: 3px solid #e6a33d; outline-offset: -4px; }
+.square-winning { background: #dff2e5; color: #1c5e4d; }
+.game-info { min-width: 210px; padding-top: 4px; }
+.game-info h2 { margin: 0 0 15px; font-size: 19px; }
+.game-info ol { display: grid; gap: 8px; margin: 0; padding-left: 22px; color: #98a39d; }
+.history-button {
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #53625c;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+}
+.history-button:hover { background: #f1f6f1; color: #287767; }
+.history-button.current { border-color: #d9e9df; background: #edf5ef; color: #216b58; font-weight: 700; }
+footer { padding-top: 20px; color: #8a9690; font-size: 12px; text-align: center; }
 
-.game-info {
-  margin-left: 20px;
+@media (max-width: 620px) {
+  .page { width: min(100% - 28px, 440px); padding-top: 38px; }
+  .game { flex-direction: column; gap: 28px; padding: 20px; }
+  .board-wrap { width: 100%; }
+  .game-info { width: 100%; }
 }
